@@ -41,7 +41,7 @@ body {
   grid-template-columns: 1.55fr 1fr;
   gap: 24px;
   align-items: start;
-  margin: 48px auto;
+  margin: 48px auto 24px;
 }
 
 .card {
@@ -149,15 +149,10 @@ body {
 
 /* ---------- Left, below: info block ---------- */
 
-.column-left {
-  display: flex;
-  flex-direction: column;
-  gap: 24px;
-}
-
 .card-info {
   background: var(--card-bg);
   padding: 48px 24px 56px;
+  margin: 0 0 48px;
 }
 
 .card-info h3,
