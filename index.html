@@ -20,13 +20,52 @@
     <h1 class="visually-hidden">Log in to your Saga account</h1>
 
     <div class="cards">
-      <section class="card" aria-labelledby="card-saga-title">
-        <h2 id="card-saga-title">Accounts provided by Saga</h2>
-        <p>Opened before 11th December 2025</p>
-        <a class="button" href="https://www.saga.co.uk/my/account">Log in to your account</a>
+      <div class="column-left">
+      <!-- Left: MySaga sign in (accounts opened before 11th December 2025) -->
+      <section class="card card-signin" aria-labelledby="signin-title">
+        <h2 id="signin-title">Sign in or create your MySaga account</h2>
+
+        <form class="signin-form" action="https://www.saga.co.uk/my/account" method="get" novalidate>
+          <label class="field-label" for="email">What's your email address?</label>
+          <input class="field-input" id="email" name="email" type="email" placeholder="Email"
+                 aria-invalid="true" aria-describedby="email-error" autocomplete="email">
+          <p class="field-error" id="email-error">
+            <svg class="icon-help" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+              <circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"/>
+              <path d="M9.2 9.3a2.9 2.9 0 1 1 4.4 2.5c-.9.6-1.6 1.1-1.6 2.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              <circle cx="12" cy="17.3" r="1.2" fill="currentColor"/>
+            </svg>
+            Please enter a valid email address
+          </p>
+
+          <button class="next-button" type="submit" disabled>Next</button>
+        </form>
+
+        <ul class="help-links">
+          <li><a href="https://www.saga.co.uk/my/account">I've forgotten my email <svg class="chevron" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M3 8l9 9 9-9" fill="none" stroke="currentColor" stroke-width="2.4"/></svg></a></li>
+          <li><a href="https://www.saga.co.uk/my/account">I've forgotten my password <svg class="chevron" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M3 8l9 9 9-9" fill="none" stroke="currentColor" stroke-width="2.4"/></svg></a></li>
+          <li><a href="https://www.saga.co.uk/my/account">I use VPN or Apple Private Relay <svg class="chevron" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M3 8l9 9 9-9" fill="none" stroke="currentColor" stroke-width="2.4"/></svg></a></li>
+        </ul>
       </section>
 
-      <section class="card" aria-labelledby="card-natwest-title">
+      <section class="card card-info" aria-label="Help for new customers">
+        <h3>Are you new here?</h3>
+        <ul>
+          <li>Create a MySaga account to see your quotes and insurance documents, manage holiday bookings, or use your offers and benefits.</li>
+          <li>If you are looking to log into your Saga Savings account, <a href="#">click here</a></li>
+          <li>Use the email address you gave us when you bought something from us, or got a quote.</li>
+          <li>You must be 50 or older to buy Saga products and services.</li>
+        </ul>
+
+        <h3>Got a cruise booking?</h3>
+        <ul>
+          <li>We're carrying out some essential maintenance in MySaga. For the quickest way to view or manage your cruise booking, use the link below: <a href="#">View or manage your cruise booking</a></li>
+        </ul>
+      </section>
+      </div>
+
+      <!-- Right: NatWest white-label app (accounts opened on or after 11th December 2025) -->
+      <section class="card card-natwest" aria-labelledby="card-natwest-title">
         <h2 id="card-natwest-title">Accounts provided by NatWest</h2>
         <p>Opened on or after 11th December 2025</p>
         <a class="button" href="https://money.saga.co.uk/login">Log in to your account</a>
