@@ -1,0 +1,91 @@
+:root {
+  --navy: #212f7d;
+  --card-bg: #e6f2f3;
+  --text: #1f2121;
+  --page-bg: #ffffff;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  color: var(--text);
+  background: var(--page-bg);
+}
+
+.container {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.site-header {
+  height: 80px;
+  display: flex;
+  align-items: center;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.12);
+}
+
+.logo {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 40px;
+  letter-spacing: 1px;
+  color: var(--navy);
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 32px;
+  margin: 48px 0;
+}
+
+.card {
+  background: var(--card-bg);
+  border-radius: 32px;
+  padding: 64px 48px 72px;
+}
+
+.card h2 {
+  margin: 0 0 24px;
+  font-size: 40px;
+  line-height: 1.15;
+  font-weight: 600;
+  color: var(--navy);
+}
+
+.card p {
+  margin: 0 0 32px;
+  font-size: 22px;
+}
+
+.button {
+  display: inline-block;
+  min-width: 232px;
+  padding: 24px 32px;
+  background: var(--navy);
+  color: #fff;
+  font-size: 20px;
+  font-weight: 700;
+  text-align: center;
+  text-decoration: none;
+  border-radius: 6px;
+}
+
+.button:hover { background: #17225c; }
+.button:focus-visible { outline: 3px solid #5b8def; outline-offset: 3px; }
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+@media (max-width: 600px) {
+  .card { padding: 40px 28px 48px; }
+  .card h2 { font-size: 30px; }
+}
