@@ -27,8 +27,8 @@
         <form class="signin-form" action="https://www.saga.co.uk/my/account" method="get" novalidate>
           <label class="field-label" for="email">What's your email address?</label>
           <input class="field-input" id="email" name="email" type="email" placeholder="Email"
-                 aria-invalid="true" aria-describedby="email-error" autocomplete="email">
-          <p class="field-error" id="email-error">
+                 aria-describedby="email-error" autocomplete="email">
+          <p class="field-error" id="email-error" hidden>
             <svg class="icon-help" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
               <circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"/>
               <path d="M9.2 9.3a2.9 2.9 0 1 1 4.4 2.5c-.9.6-1.6 1.1-1.6 2.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
@@ -52,7 +52,30 @@
       <section class="card card-natwest" aria-labelledby="card-natwest-title">
         <h2 id="card-natwest-title">Accounts provided by NatWest</h2>
         <p>Opened on or after 11th December 2025</p>
-        <a class="button" href="https://money.saga.co.uk/login">Log in to your account</a>
+
+        <!-- Visual replica only: inputs have no "name", so no credentials are ever submitted.
+             The button just sends the user to the real login page. -->
+        <form class="nw-form" action="https://money.saga.co.uk/login" method="get">
+          <label class="nw-label" for="nw-email">Email address</label>
+          <input class="nw-input" id="nw-email" type="email" autocomplete="off">
+
+          <label class="nw-label" for="nw-password">Password</label>
+          <div class="nw-password">
+            <input class="nw-input" id="nw-password" type="password" autocomplete="off">
+            <button class="nw-eye" type="button" aria-label="Show password" aria-pressed="false">
+              <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
+                <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z" fill="none" stroke="currentColor" stroke-width="2"/>
+                <circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="2"/>
+                <path class="nw-eye-slash" d="M3 3l18 18" stroke="currentColor" stroke-width="2.4"/>
+              </svg>
+            </button>
+          </div>
+          <a class="nw-forgot" href="https://money.saga.co.uk/login">Forgot password?</a>
+
+          <button class="nw-submit" type="submit">Log in</button>
+
+          <p class="nw-register">New to Saga?<br><a href="https://money.saga.co.uk/login">Register now</a></p>
+        </form>
       </section>
     </div>
 
@@ -122,5 +145,32 @@
       </div>
     </div>
   </footer>
+  <script>
+    (function () {
+      var input = document.getElementById('email');
+      var form = input.form;
+      var error = document.getElementById('email-error');
+      var next = form.querySelector('.next-button');
+      var re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      function update(showError) {
+        var valid = re.test(input.value.trim());
+        next.disabled = !valid;
+        var invalid = showError && !valid && input.value !== '';
+        error.hidden = !invalid;
+        form.classList.toggle('is-invalid', invalid);
+        input.setAttribute('aria-invalid', String(invalid));
+      }
+      input.addEventListener('input', function () { update(false); });
+      input.addEventListener('blur', function () { update(true); });
+    })();
+    document.querySelector('.nw-eye').addEventListener('click', function () {
+      var input = document.getElementById('nw-password');
+      var show = input.type === 'password';
+      input.type = show ? 'text' : 'password';
+      this.setAttribute('aria-pressed', String(show));
+      this.setAttribute('aria-label', show ? 'Hide password' : 'Show password');
+      this.querySelector('.nw-eye-slash').style.display = show ? 'none' : '';
+    });
+  </script>
 </body>
 </html>

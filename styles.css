@@ -40,7 +40,7 @@ body {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 24px;
-  align-items: start;
+  align-items: stretch;
   margin: 48px auto 24px;
 }
 
@@ -103,6 +103,18 @@ body {
   margin: 10px 0 0;
   font-size: 15px;
   color: var(--error);
+}
+
+.field-error[hidden] { display: none; }
+
+.signin-form:not(.is-invalid) .field-label { color: var(--navy); }
+.signin-form:not(.is-invalid) .field-input { border-color: #6b7a80; }
+.signin-form:not(.is-invalid) .field-input::placeholder { color: #8a979c; }
+
+.next-button:not(:disabled) {
+  color: #fff;
+  background: var(--navy);
+  cursor: pointer;
 }
 
 .icon-help { flex: none; }
@@ -293,6 +305,83 @@ main { flex: 1 0 auto; width: 100%; }
   .footer-bottom { flex-direction: column; align-items: flex-start; gap: 12px; margin-top: 60px; }
   .footer-emblem { transform: translateX(-50%) scale(0.7); top: -70px; }
 }
+
+/* ---------- NatWest login form (visual replica) ---------- */
+
+.nw-form { margin-top: 8px; }
+
+.nw-label {
+  display: block;
+  margin: 20px 0 8px;
+  font-size: 16px;
+}
+
+.nw-input {
+  display: block;
+  width: 100%;
+  height: 52px;
+  padding: 0 16px;
+  font: inherit;
+  font-size: 17px;
+  color: var(--text);
+  background: #fafafa;
+  border: 1px solid #b5b5b5;
+  border-radius: 10px;
+}
+
+.nw-input:focus-visible { outline: 3px solid #5b8def; outline-offset: 2px; }
+
+.nw-password { position: relative; }
+.nw-password .nw-input { padding-right: 52px; }
+
+.nw-eye {
+  position: absolute;
+  top: 0;
+  right: 6px;
+  height: 52px;
+  width: 44px;
+  display: grid;
+  place-items: center;
+  color: #444;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+.nw-forgot {
+  display: inline-block;
+  margin-top: 10px;
+  font-weight: 700;
+  color: var(--navy);
+  text-decoration: underline;
+}
+
+.nw-submit {
+  display: block;
+  width: 100%;
+  height: 52px;
+  margin-top: 40px;
+  font: inherit;
+  font-size: 17px;
+  font-weight: 700;
+  color: #fff;
+  background: var(--navy);
+  border: 0;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.nw-submit:hover { background: #17225c; }
+.nw-submit:focus-visible { outline: 3px solid #5b8def; outline-offset: 3px; }
+
+.card-natwest .nw-register {
+  margin: 36px 0 0;
+  text-align: center;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.nw-register a { font-weight: 700; color: var(--navy); text-decoration: underline; }
 
 .visually-hidden {
   position: absolute;
