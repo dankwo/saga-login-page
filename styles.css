@@ -38,7 +38,7 @@ body {
 
 .cards {
   display: grid;
-  grid-template-columns: 1.55fr 1fr;
+  grid-template-columns: 1fr 1fr;
   gap: 24px;
   align-items: start;
   margin: 48px auto 24px;
